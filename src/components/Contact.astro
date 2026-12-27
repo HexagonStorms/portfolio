@@ -1,0 +1,86 @@
+<section class="contact-section" id="contact">
+  <div class="contact-bg">
+    <div class="contact-orb contact-orb-1"></div>
+    <div class="contact-orb contact-orb-2"></div>
+  </div>
+
+  <div class="section-container contact-content">
+    <p class="section-label">Contact</p>
+    <h2 class="section-heading"><span class="gradient-text">Let's talk.</span></h2>
+    <p class="contact-subheading">
+      Want to talk about engineering, teams or something you're building? Email is the best way to reach me.
+    </p>
+    <a href="mailto:hello@joshplaza.com" class="contact-mail">hello@joshplaza.com</a>
+    <p class="contact-links">
+      <a href="https://www.linkedin.com/in/joshplaza/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/HexagonStorms" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .contact-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .contact-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--color-primary-dark);
+    opacity: 0.15;
+    bottom: -20%;
+    right: -10%;
+  }
+
+  .contact-orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-secondary);
+    opacity: 0.1;
+    top: -10%;
+    left: -5%;
+  }
+
+  .contact-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .contact-subheading {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin-bottom: 3rem;
+    max-width: 500px;
+  }
+
+  .contact-mail { font-size: clamp(1.5rem, 4vw, 2.75rem); font-weight: 700; overflow-wrap: anywhere; }
+  .contact-links { display: flex; gap: 2rem; margin-top: 1.5rem; font-size: 1.125rem; }
+</style>

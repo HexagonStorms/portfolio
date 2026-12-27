@@ -1,0 +1,62 @@
+---
+// Decorative HUD layer: hex stream (left) and a short readout (right) that
+// changes with the section in view. Wide screens only.
+const hex = Array.from({ length: 260 }, () =>
+  Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase()
+).join('');
+---
+
+<div class="cyber-layer" aria-hidden="true">
+  <div class="cyber-stream"><div>{hex}{hex}</div></div>
+  <div class="cyber-rail"><i></i><span id="cyber-rail-text">ID JOSH.P // PDX</span><i></i></div>
+</div>
+
+<script>
+  // Section id -> readout. Missing ids keep the current text.
+  const READOUTS: Record<string, string> = {
+    hero: 'ID JOSH.P // PDX',
+    about: 'EST 2015 // TX > OR',
+    experience: 'LOG 2015 > NOW',
+    portfolio: 'MEM 0x2D0 > 0x2DA',
+    services: '0110 1001 0101 1100',
+    'how-i-work': 'SIG [####-] 87%',
+    contact: '',
+  };
+  const rail = document.querySelector<HTMLElement>('.cyber-rail');
+  const text = document.getElementById('cyber-rail-text');
+  if (rail && text) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting || !(e.target.id in READOUTS)) continue;
+        const next = READOUTS[e.target.id];
+        rail.classList.add('off');
+        setTimeout(() => { text.textContent = next; rail.classList.toggle('off', !next); }, 400);
+      }
+    }, { threshold: 0.35 });
+    Object.keys(READOUTS).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>
+
+<style>
+  .cyber-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .cyber-rail {
+    position: absolute; top: 34vh; right: 1rem; writing-mode: vertical-rl;
+    font-family: 'Share Tech Mono', 'Noto JP', var(--font-mono);
+    font-size: 0.8rem; letter-spacing: 0.35em; color: var(--color-primary); opacity: 0.55;
+    display: flex; gap: 1rem; align-items: center; transition: opacity 0.5s;
+  }
+  .cyber-rail.off { opacity: 0; }
+  .cyber-rail i { display: block; width: 1px; height: 2.5rem; background: linear-gradient(var(--color-primary), transparent); }
+  .cyber-rail i:last-child { background: linear-gradient(transparent, var(--color-secondary-light)); }
+  .cyber-stream {
+    position: absolute; top: 18vh; bottom: 18vh; left: 0.9rem; width: 1.3rem; overflow: hidden;
+    font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.6; word-break: break-all;
+    color: var(--color-text-muted); opacity: 0.3;
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  }
+  .cyber-stream div { animation: cyber-stream 60s linear infinite; }
+  @keyframes cyber-stream { to { transform: translateY(-50%); } }
+  @media (max-width: 1100px) { .cyber-layer { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cyber-stream div { animation: none; } }
+</style>

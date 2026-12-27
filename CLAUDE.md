@@ -1,20 +1,9 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+joshplaza.com: Josh Plaza's engineering portfolio. The name here is always Josh.
 
-## Commands
-- No formal build system detected
-- To serve locally: Use a simple HTTP server (e.g., `python -m http.server` or `npx serve`)
-- No lint or test commands identified
-
-## Code Style Guidelines
-- JS: Use camelCase for variables and functions
-- Avoid inline styles; use CSS classes
-- JavaScript:
-  - Prefer const/let over var
-  - Use arrow functions for callbacks
-  - Follow PostHog analytics conventions for event tracking
-  - Use descriptive variable names
-  - Handle errors with try/catch blocks
-  - Comment complex logic
-  - Avoid global variables
+- Astro 7, Tailwind 4, GSAP. `npm run dev`, `npm run build`.
+- Copy lives in `src/components/` and `src/data/` (`experience.ts`, `projects.ts`, `services.ts`).
+- `public/dnd.html` is a standalone page from the old site; the loose CSS files in `public/` belong to it.
+- Deploy: pushing to `main` runs `.github/workflows/deploy.yml`. GitHub Pages must be set to the "GitHub Actions" source.
+- This repo is public.
