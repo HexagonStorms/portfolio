@@ -1,0 +1,235 @@
+---
+---
+
+<section class="about-section" id="about">
+  <div class="section-bg">
+    <div class="section-orb section-orb-1"></div>
+    <div class="section-orb section-orb-2"></div>
+  </div>
+  <div class="section-container about-container">
+    <div class="reveal">
+      <p class="section-label">About</p>
+    </div>
+
+    <div class="about-intro reveal">
+      <h2 class="about-hello">Hey, I'm <span class="gradient-text">Josh Plaza.</span></h2>
+      <p class="about-lede">Lead software engineer. I like hard problems, clear writing, and teams that help each other get better.</p>
+    </div>
+
+    <div class="about-body">
+      <div class="about-photo-col reveal-left">
+        <img src="/images/me-3.jpg" alt="Josh Plaza" class="about-photo-img" />
+        <div class="about-stats">
+          <div class="stat"><span class="stat-value">9</span><span class="stat-label">Engineers led at Thrasio</span></div>
+          <div class="stat"><span class="stat-value">500K+</span><span class="stat-label">Daily users on Amazon Autos</span></div>
+          <div class="stat"><span class="stat-value">125K+</span><span class="stat-label">Live viewers at once on Silent Hill</span></div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="about-line reveal-right">
+          I'm a full-stack engineer who has worked on launches for <strong>Amazon Autos</strong> and <strong>Silent Hill: Ascension</strong>, and led a team of nine at <strong>Thrasio</strong>. I'm equally at home in a React front end, a queue-driven backend, and the AWS account underneath both.
+        </p>
+        <p class="about-line reveal-right">
+          I also volunteer as lead engineer for <strong>Past Lives Makerspace</strong>, a workshop here in Portland. Its open source app runs memberships, class bookings and billing, and you can <a href="https://github.com/Past-Lives-Makerspace/plfog" target="_blank" rel="noopener noreferrer" class="about-link">read the code</a>. It's the best sample of how I work today: written standards, tests on every change, and an AI reviewer checking each pull request before a person does.
+        </p>
+        <p class="about-line reveal-right">
+          I do my best work on a team I can stay with: own something, help the people around me get better at it, and still be there when it's grown up.
+        </p>
+        <p class="about-line reveal-right">
+          Away from work I produce music as <a href="https://linktr.ee/covomusic" target="_blank" rel="noopener noreferrer" class="about-link">Covo</a>, and I do woodworking and silversmithing. I play too much League of Legends. Fiddlesticks main, no apologies.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg-subtle);
+  }
+
+  .section-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .section-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .section-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--color-primary);
+    opacity: 0.06;
+    bottom: -10%;
+    right: -5%;
+  }
+
+  .section-orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-secondary);
+    opacity: 0.05;
+    top: -10%;
+    left: 20%;
+  }
+
+  :root[data-theme="dark"] .section-orb-1 { opacity: 0.1; }
+  :root[data-theme="dark"] .section-orb-2 { opacity: 0.07; }
+
+  .about-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  /* Big intro */
+  .about-intro {
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .about-hello {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-lede {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  /* Two-column body */
+  .about-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Photo column */
+  .about-photo-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .about-photo-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+    min-width: 4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  /* Text column */
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .about-line {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .about-line strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .about-link {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+
+  .about-link:hover {
+    color: var(--color-primary-light);
+  }
+
+  @media (max-width: 768px) {
+    .about-body {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .about-photo-col {
+      position: static;
+      flex-direction: row;
+      align-items: start;
+      gap: 1.5rem;
+    }
+
+    .about-photo-img {
+      width: 140px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+    }
+
+    .about-stats {
+      border-top: none;
+      padding-top: 0;
+      gap: 0.75rem;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      min-width: auto;
+    }
+  }
+</style>

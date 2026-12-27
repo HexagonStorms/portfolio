@@ -1,0 +1,160 @@
+---
+const valueProps = [
+  {
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M8.5 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+    title: 'I lead by making the team better.',
+    description: "At Thrasio I ran weekly one-on-ones, sprint planning and quarterly goals for nine engineers. At Amazon Autos I paired with junior engineers and started group code reviews.",
+  },
+  {
+    icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+    title: 'I write things down.',
+    description: "Decisions, standards and trade-offs go where the next person can find them. It makes remote work calmer and onboarding shorter.",
+  },
+  {
+    icon: 'M20 6L9 17l-5-5',
+    title: 'I test what matters.',
+    description: "On Amazon Autos we got past 90% coverage and cut production incidents by 45%. I care about that second number more than the first.",
+  },
+  {
+    icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
+    title: 'I use AI and own the outcome.',
+    description: "Agents are part of my daily work. They speed up the typing and the checking. The judgment, and the blame, stay with me.",
+  },
+];
+---
+
+<section class="how-i-work-section" id="how-i-work">
+  <div class="section-bg">
+    <div class="section-orb section-orb-1"></div>
+    <div class="section-orb section-orb-2"></div>
+  </div>
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">How I Work</p>
+      <h2 class="section-heading">
+        What I'm like <span class="gradient-text">to work with.</span>
+      </h2>
+    </div>
+
+    <!-- Value Props -->
+    <div class="value-props stagger-container">
+      {valueProps.map((prop) => (
+        <div class="value-prop stagger-item">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d={prop.icon}></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="value-title">{prop.title}</h3>
+            <p class="value-description">{prop.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .how-i-work-section {
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg-subtle);
+  }
+
+  .section-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .section-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .section-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--color-secondary);
+    opacity: 0.06;
+    top: 10%;
+    right: -8%;
+  }
+
+  .section-orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-primary);
+    opacity: 0.05;
+    bottom: 5%;
+    left: -5%;
+  }
+
+  :root[data-theme="dark"] .section-orb-1 { opacity: 0.1; }
+  :root[data-theme="dark"] .section-orb-2 { opacity: 0.08; }
+
+  .section-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-heading {
+    margin-bottom: 4rem;
+    max-width: 500px;
+  }
+
+  /* Value Props */
+  .value-props {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .value-prop {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .value-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    color: var(--color-primary);
+  }
+
+  .value-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .value-description {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .value-props { grid-template-columns: 1fr; }
+  }
+</style>

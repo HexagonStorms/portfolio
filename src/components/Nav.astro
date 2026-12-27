@@ -1,0 +1,265 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#portfolio' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#services' },
+  { label: 'How I Work', href: '#how-i-work' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-text">{'{ josh plaza }'}</span>
+    </a>
+
+    <div class="nav-links">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-link">{link.label}</a>
+      ))}
+    </div>
+
+    <div class="nav-actions">
+      <ThemeToggle />
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" id="mobile-menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile-menu" id="mobile-menu">
+    {navLinks.map((link) => (
+      <a href={link.href} class="nav-mobile-link">{link.label}</a>
+    ))}
+    <a href="#contact" class="nav-cta mt-4">Get in touch</a>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const nav = document.querySelector('.site-nav');
+
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('open');
+    toggle.classList.toggle('open');
+  });
+
+  // Close mobile menu on link click
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.remove('open');
+      toggle?.classList.remove('open');
+    });
+  });
+</script>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease, background-color 0.3s ease;
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-nav.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-logo-text {
+    position: relative;
+    font-family: "Architype Stedelijk", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+    /* Flowing gradient: oversized so it can animate */
+    background: linear-gradient(
+      90deg,
+      var(--color-primary),
+      var(--color-secondary),
+      var(--color-primary-light),
+      var(--color-primary)
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px transparent;
+    animation: gradient-flow 10s ease infinite;
+  }
+
+  @keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Overlay same text filled with bg color to hollow out the interior */
+  .nav-logo-text::after {
+    content: '{ josh plaza }';
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: none;
+    -webkit-text-fill-color: var(--color-bg);
+    -webkit-text-stroke: 0px;
+    transition: -webkit-text-fill-color 0.5s ease;
+  }
+
+  /* Hover: fill in the hollow — bg overlay fades to transparent */
+  .nav-logo:hover .nav-logo-text::after {
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-cta {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--color-primary-light);
+    color: var(--color-bg);
+    transform: translateY(-1px);
+  }
+
+  .nav-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+  }
+
+  .nav-mobile-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text);
+    transition: all 0.3s ease;
+  }
+
+  .nav-mobile-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav-mobile-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-mobile-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .nav-mobile-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav-mobile-menu.open {
+    display: flex;
+  }
+
+  .nav-mobile-link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links,
+    .nav-actions {
+      display: none;
+    }
+
+    .nav-mobile-toggle {
+      display: flex;
+    }
+  }
+</style>

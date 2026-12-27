@@ -1,0 +1,39 @@
+---
+import { jobs } from '../data/experience';
+---
+
+<section class="experience-section" id="experience">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Experience</p>
+      <h2 class="section-heading">Where I've <span class="gradient-text">been.</span></h2>
+    </div>
+    <ol class="jobs">
+      {jobs.map((job) => (
+        <li class="job reveal">
+          <p class="job-years">{job.years}</p>
+          <div>
+            <h3 class="job-company">{job.company}</h3>
+            <p class="job-title">{job.title}</p>
+            <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="job-school reveal">B.S. in Computer Science, cum laude, Texas State University, 2015</p>
+  </div>
+</section>
+
+<style>
+  .experience-section { padding: 8rem 0; background: var(--color-bg-subtle); }
+  .section-label { color: var(--color-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .section-heading { margin-bottom: 3rem; }
+  .jobs, .jobs ul { list-style: none; margin: 0; padding: 0; }
+  .job { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 2rem; padding: 2rem 0; border-top: 1px solid var(--color-border); }
+  .job-years { font-weight: 600; color: var(--color-primary); }
+  .job-company { font-size: 1.375rem; }
+  .job-title { font-weight: 600; margin: 0.35rem 0 0.75rem; }
+  .job ul li { color: var(--color-text-muted); max-width: 65ch; margin-bottom: 0.4rem; }
+  .job-school { border-top: 1px solid var(--color-border); padding-top: 2rem; font-weight: 600; }
+  @media (max-width: 768px) { .job { grid-template-columns: 1fr; } }
+</style>

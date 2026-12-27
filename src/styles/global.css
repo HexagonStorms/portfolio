@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ===== Fonts ===== */
+@font-face {
+  font-family: "Architype Stedelijk";
+  src: url("/fonts/fbf4b903ab671383e79e189b4e1f356e.woff2") format("woff2"),
+       url("/fonts/fbf4b903ab671383e79e189b4e1f356e.woff") format("woff"),
+       url("/fonts/fbf4b903ab671383e79e189b4e1f356e.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Design Tokens (CSS Custom Properties) ===== */
+:root {
+  /* Primary: Seafoam Green */
+  --color-primary: #2dd4bf;
+  --color-primary-light: #5eead4;
+  --color-primary-dark: #14b8a6;
+
+  /* Secondary: Maroon */
+  --color-secondary: #9f1239;
+  --color-secondary-light: #be123c;
+  --color-secondary-dark: #881337;
+
+  /* Light mode (default) */
+  --color-bg: #fafafa;
+  --color-bg-elevated: #ffffff;
+  --color-bg-subtle: #f0f0f5;
+  --color-text: #1a1a2e;
+  --color-text-muted: #64648a;
+  --color-border: #e0e0ea;
+
+  /* Gradient */
+  --gradient-accent: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Transitions */
+  --transition-colors: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0a0a0f;
+  --color-bg-elevated: #141420;
+  --color-bg-subtle: #1a1a2e;
+  --color-text: #f0f0f5;
+  --color-text-muted: #8888a0;
+  --color-border: #2a2a40;
+}
+
+/* ===== Tailwind v4 Theme Extension ===== */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-light: var(--color-secondary-light);
+  --color-secondary-dark: var(--color-secondary-dark);
+  --color-surface: var(--color-bg);
+  --color-surface-elevated: var(--color-bg-elevated);
+  --color-surface-subtle: var(--color-bg-subtle);
+  --color-content: var(--color-text);
+  --color-content-muted: var(--color-text-muted);
+  --color-edge: var(--color-border);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ===== Base Styles ===== */
+* {
+  transition: var(--transition-colors);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+
+p {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  max-width: 65ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ===== Utility Classes ===== */
+.section-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* ---------- Cyberpunk accents (keep sparse) ---------- */
+@font-face {
+  font-family: 'Noto JP';
+  src: url('/fonts/noto-jp-subset-v1.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Share Tech Mono';
+  src: url('/fonts/share-tech-mono-v1.woff2') format('woff2');
+  font-display: swap;
+}
+
+.section-label { font-family: 'Share Tech Mono', var(--font-mono); font-size: 0.95rem; }
+.section-label::before { content: '// '; opacity: 0.6; }
+
+/* HUD corner brackets on cards */
+.service-card, .portfolio-card { position: relative; }
+.service-card::before, .portfolio-card::before,
+.service-card::after, .portfolio-card::after {
+  content: ''; position: absolute; width: 26px; height: 26px; pointer-events: none; z-index: 2;
+  border: 2px solid var(--color-primary); opacity: 0.85;
+  --r: 16px;
+}
+.portfolio-card::before, .portfolio-card::after { --r: 20px; }
+.service-card::before, .portfolio-card::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: var(--r); }
+.service-card::after, .portfolio-card::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-color: var(--color-secondary-light); border-bottom-right-radius: var(--r); }
+
+/* Small system strip, barcode and serial */
+.cyber-sys {
+  display: flex; align-items: center; gap: 0.9rem;
+  font-family: 'Share Tech Mono', var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
+  color: var(--color-text-muted); opacity: 0.8;
+}
+.cyber-sys .cyber-line { width: 3rem; height: 1px; background: var(--color-border); }
+.cyber-hazard {
+  display: inline-block; width: 2.5rem; height: 0.5rem; opacity: 0.85;
+  background: repeating-linear-gradient(-45deg, var(--color-secondary-light) 0 4px, transparent 4px 8px);
+}
+.cyber-barcode {
+  display: inline-block; width: 6.5rem; height: 1.4rem; opacity: 0.5;
+  background: repeating-linear-gradient(90deg, var(--color-text) 0 2px, transparent 2px 4px, var(--color-text) 4px 5px, transparent 5px 8px, var(--color-text) 8px 10px, transparent 10px 11px);
+}
+.cyber-jp { font-family: 'Noto JP', var(--font-mono); color: var(--color-secondary-light); letter-spacing: 0.3em; }
+.cyber-sys { white-space: nowrap; }
+@media (max-width: 600px) {
+  .hero-sys .cyber-line, .hero-sys span:nth-child(3) { display: none; }
+}
