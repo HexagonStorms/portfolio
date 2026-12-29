@@ -53,6 +53,14 @@ const valueProps = [
       ))}
     </div>
 
+    <div class="house-rules reveal">
+      <div>
+        <h3 class="value-title">My standards come with me.</h3>
+        <p class="value-description">I've written down how I want software planned, built, reviewed and tested, as rules and specialist agents that any AI coding tool can follow. They're public. When you hire me, your team gets them too.</p>
+      </div>
+      <a class="house-rules-link" href="https://rules.joshplaza.com">Read my House Rules</a>
+    </div>
+
   </div>
 </section>
 
@@ -154,7 +162,32 @@ const valueProps = [
     line-height: 1.6;
   }
 
+  .house-rules {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-bg-elevated);
+  }
+
+  .house-rules-link {
+    flex-shrink: 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: #0a0a0f;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .house-rules-link:hover { background: var(--color-primary-light); color: #0a0a0f; }
+
   @media (max-width: 768px) {
     .value-props { grid-template-columns: 1fr; }
+    .house-rules { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   }
 </style>
